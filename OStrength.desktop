@@ -1,0 +1,14 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OStrength
+GenericName=Password Strength Analyzer
+Comment=Password strength analyzer: Shannon entropy, pattern detection, crack-time estimates (local only)
+Exec=/usr/bin/OStrength
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=OPass;
+Keywords=OStrength;owlsec;password;entropy;strength;OPass;
+StartupNotify=true

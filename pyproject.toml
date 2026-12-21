@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ostrength"
+version = "1.0"
+description = "Password strength analyzer — Shannon entropy and charset analysis, sequential, repeat and keyboard pattern detection, leetspeak normalization, a 500+ common-password list, online and offline GPU crack-time estimates, generator, batch mode and TXT/JSON/CSV/HTML export, with a dark GUI"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "khaled.s.haddad" }]
+keywords = ['password', 'strength', 'entropy', 'generator', 'owlsec']
+classifiers = [
+    "Environment :: X11 Applications",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+OStrength = "ostrength.entry_point:main_guard"
+
+[tool.setuptools]
+packages = ["ostrength"]
