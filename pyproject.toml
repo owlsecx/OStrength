@@ -8,7 +8,7 @@ version = "1.0"
 description = "Password strength analyzer — Shannon entropy and charset analysis, sequential, repeat and keyboard pattern detection, leetspeak normalization, a 500+ common-password list, online and offline GPU crack-time estimates, generator, batch mode and TXT/JSON/CSV/HTML export, with a dark GUI"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ['password', 'strength', 'entropy', 'generator', 'owlsec']
 classifiers = [
