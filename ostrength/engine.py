@@ -112,7 +112,12 @@ class PasswordStrengthChecker:
 
     # ── guesses estimate ──────────────────────────────────────────────────────
     def _estimate_guesses(self, s: str) -> float:
-        base    = float(self._charset_size(s)) ** float(len(s))
+        _CAP = 1e300  # keep the result finite so JSON stays valid and no overflow
+        try:
+            base = float(self._charset_size(s)) ** float(len(s))
+        except OverflowError:
+            base = _CAP
+        base = min(base, _CAP)
         penalty = 1.0
         seq, _  = self._is_sequential(s)
         rep, _  = self._has_repeats(s)

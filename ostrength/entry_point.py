@@ -44,9 +44,32 @@ def run_self_test() -> int:
     return 0 if failed == 0 else 1
 
 def main_guard():
-    _ap = argparse.ArgumentParser(prog="OStrength")
-    _ap.add_argument("--self-test", action="store_true")
+    import sys as _sys
+    from .constants import APP_NAME, VERSION
+    from .cli import cli_batch, cli_check_json, cli_generate, cli_report
+    _ap = argparse.ArgumentParser(
+        prog="OStrength",
+        description=f"{APP_NAME} {VERSION} — password strength analyzer (GUI + headless CLI)")
+    _ap.add_argument("--self-test", action="store_true", help="run internal self-test")
+    _ap.add_argument("--check", metavar="PW", help="analyze one password (headless)")
+    _ap.add_argument("--check-file", metavar="FILE", help="analyze a password list (headless)")
+    _ap.add_argument("--generate", nargs="?", type=int, const=1, metavar="N",
+                     help="generate N strong passwords and exit")
+    _ap.add_argument("--length", type=int, default=20, help="length for --generate (default 20)")
+    _ap.add_argument("--json", action="store_true", help="machine-readable JSON output")
+    _ap.add_argument("--csv", action="store_true", help="CSV output (with --check-file)")
+    _ap.add_argument("--no-color", action="store_true", help="disable ANSI colour")
+    _ap.add_argument("--version", action="version", version=f"{APP_NAME} {VERSION}")
     _args, _ = _ap.parse_known_args()
+
+    _use_color = _sys.stdout.isatty() and not _args.no_color
     if _args.self_test:
         raise SystemExit(run_self_test())
+    if _args.generate is not None:
+        raise SystemExit(cli_generate(_args.generate, _args.length))
+    if _args.check is not None:
+        raise SystemExit(cli_check_json(_args.check) if _args.json
+                         else cli_report(_args.check, _use_color))
+    if _args.check_file is not None:
+        raise SystemExit(cli_batch(_args.check_file, _args.json, _args.csv, _use_color))
     OStrengthApp().mainloop()

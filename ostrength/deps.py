@@ -14,7 +14,7 @@
 # ║   Category  : OSecurity / Credential Analysis                           ║
 # ║   Developer : khaled.s.haddad                                           ║
 # ║   Website   : owlsec.org                                                ║
-# ║   Version   : v1.0                                                      ║
+# ║   Version   : v2.0.0                                                    ║
 # ║   Year      : 2026                                                      ║
 # ║   License   : GPL-3.0                                                   ║
 # ║                                                                         ║
