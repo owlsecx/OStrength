@@ -1,5 +1,4 @@
 from .deps import argparse
-from .gui import OStrengthApp
 from .constants import COMMON_PASSWORDS
 from .engine import PasswordStrengthChecker
 

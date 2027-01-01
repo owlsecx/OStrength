@@ -1,3 +1,4 @@
+from __future__ import annotations
 
 
 from .deps import datetime, messagebox, platform, scrolledtext, tk, ttk
