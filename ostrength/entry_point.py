@@ -71,4 +71,16 @@ def main_guard():
                          else cli_report(_args.check, _use_color))
     if _args.check_file is not None:
         raise SystemExit(cli_batch(_args.check_file, _args.json, _args.csv, _use_color))
-    OStrengthApp().mainloop()
+    try:
+        from .deps import tk
+        if tk is None:
+            raise ImportError("tkinter could not be loaded")
+        from .gui import OStrengthApp
+    except (ImportError, AttributeError) as e:
+        raise SystemExit(f"OStrength: cannot open the window, tkinter/X11 libraries are required ({e})")
+    try:
+        OStrengthApp().mainloop()
+    except Exception as e:
+        if type(e).__name__ == "TclError":
+            raise SystemExit(f"OStrength: cannot open the window, a desktop session is required ({e})")
+        raise
